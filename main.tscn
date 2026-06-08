@@ -1,0 +1,209 @@
+[gd_scene format=3 uid="uid://bcggs4dkj47a7"]
+
+[ext_resource type="Script" uid="uid://dgl8s1ub2staj" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://cbknsi4uy6utv" path="res://item.svg" id="2_0xm2m"]
+[ext_resource type="StyleBox" uid="uid://d2nsqjct2pmtv" path="res://new_style_box_flat.tres" id="2_h2yge"]
+[ext_resource type="Shader" uid="uid://ddfo7khuufmqy" path="res://dadsadsa.gdshader" id="3_7mycd"]
+[ext_resource type="Script" uid="uid://cjshrcl60ix1r" path="res://effect_path.gd" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://c6jxwxlqqp8xl" path="res://effect_scene.tscn" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://cicthuup047b5" path="res://tutorial/control_spotlight.tscn" id="7_272bh"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_fbyoi"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d7h4e"]
+shader = ExtResource("3_7mycd")
+shader_parameter/position = -0.2
+shader_parameter/speed = 0.77
+shader_parameter/ray1_density = 67.865
+shader_parameter/ray2_density = 30.0
+shader_parameter/ray2_intensity = 0.52800002508
+shader_parameter/color = Color(1, 0.9, 0.65, 0.8)
+shader_parameter/hdr = true
+shader_parameter/seed = 5.0
+shader_parameter/amplitude = 0.27
+shader_parameter/frequency = 11.69
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_272bh"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.30692267, 0.3069227, 0.30692264, 1)
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.24067852, 0.15346429, 4.813075e-08, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+expand_margin_left = 4.0
+expand_margin_top = 4.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7mycd"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.09019608, 0.16862746, 0.09019608, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 5
+
+[sub_resource type="Curve2D" id="Curve2D_lquwl"]
+
+[sub_resource type="Environment" id="Environment_fbyoi"]
+glow_enabled = true
+
+[node name="Control" type="MarginContainer" unique_id=1553163440]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0xm2m")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=843801051]
+layout_mode = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer" unique_id=1888930348]
+layout_mode = 2
+alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer/VBoxContainer2" unique_id=1486338094]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/VBoxContainer2/PanelContainer" unique_id=337695585]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer" unique_id=739742664]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/VBoxContainer" unique_id=818026318]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/VBoxContainer/PanelContainer" unique_id=1136617440]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Uncommon"
+label_settings = SubResource("LabelSettings_fbyoi")
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/VBoxContainer" unique_id=291333781]
+layout_mode = 2
+alignment = 1
+
+[node name="PanelContainer" type="MarginContainer" parent="HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=135407953]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Frame" type="PanelContainer" parent="HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer" unique_id=1124365905]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_h2yge")
+
+[node name="BGPanel" type="Panel" parent="HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer" unique_id=1796617020]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_d7h4e")
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_272bh")
+
+[node name="Background" type="PanelContainer" parent="HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer" unique_id=861146529]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7mycd")
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/Background" unique_id=116075551]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("2_0xm2m")
+expand_mode = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/VBoxContainer" unique_id=1040321574]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1028697139]
+layout_mode = 2
+text = "Upgrade"
+
+[node name="Button2" type="Button" parent="HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1925806971]
+layout_mode = 2
+text = "Downgrade"
+
+[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer" unique_id=521024439]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/PanelContainer" unique_id=1871276244]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/PanelContainer/VBoxContainer" unique_id=1578535349]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="HBoxContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1331583253]
+layout_mode = 2
+text = "Start Tutorial"
+
+[node name="Path2D" type="Path2D" parent="." unique_id=2134771340]
+curve = SubResource("Curve2D_lquwl")
+script = ExtResource("4_1bvp3")
+panel_node = NodePath("../HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/Background")
+
+[node name="PathFollow2D" parent="Path2D" unique_id=1395091153 instance=ExtResource("5_lquwl")]
+visible = false
+progress_per_second = 40.0
+
+[node name="PathFollow2D2" parent="Path2D" unique_id=1051927918 instance=ExtResource("5_lquwl")]
+visible = false
+progress_offset = 0.5
+progress_per_second = 40.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=367656199]
+environment = SubResource("Environment_fbyoi")
+
+[node name="ControlSpotlight" parent="." unique_id=193006440 instance=ExtResource("7_272bh")]
+visible = false
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ControlSpotlight" unique_id=1996464056]
+layout_mode = 2
+mouse_filter = 2
+alignment = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ControlSpotlight/HBoxContainer" unique_id=539937492]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Control" type="Control" parent="ControlSpotlight/HBoxContainer/VBoxContainer" unique_id=2107199527]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TutorialLabel" type="Label" parent="ControlSpotlight/HBoxContainer/VBoxContainer" unique_id=2132421822]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Control" type="Control" parent="ControlSpotlight/HBoxContainer" unique_id=1860682448]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[connection signal="pressed" from="HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/VBoxContainer/VBoxContainer/Button" to="." method="_on_upgrade_pressed"]
+[connection signal="pressed" from="HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/VBoxContainer/VBoxContainer/Button2" to="." method="_on_downgrade_pressed"]
+[connection signal="pressed" from="HBoxContainer/PanelContainer/VBoxContainer/HBoxContainer/Button" to="." method="_on_tutorial_button_pressed"]

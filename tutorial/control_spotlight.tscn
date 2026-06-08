@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cicthuup047b5"]
+
+[ext_resource type="Script" uid="uid://dxhujc6jokuqs" path="res://prefabs/ui/tutorial/control_spotlight.gd" id="1_xe7lw"]
+[ext_resource type="Shader" uid="uid://clmp05wjdjt4o" path="res://prefabs/ui/tutorial/control_spotlight.gdshader" id="2_2kcol"]
+[ext_resource type="StyleBox" uid="uid://78p7q2pbocpo" path="res://prefabs/ui/tutorial/tutorial_style_box_flat.tres" id="3_2kcol"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fbyoi"]
+shader = ExtResource("2_2kcol")
+shader_parameter/control_rect = Vector4(0.415, 0, 10, 10)
+shader_parameter/rect_size = Vector2(10, 10)
+
+[node name="ControlSpotlight" type="MarginContainer" unique_id=193006440]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("1_xe7lw")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1802487722]
+material = SubResource("ShaderMaterial_fbyoi")
+layout_mode = 2
+color = Color(0.034745127, 0.06237939, 0.12793183, 0.92941177)
+
+[node name="Control" type="Control" parent="." unique_id=1529930011]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Panel" type="Panel" parent="Control" unique_id=526546917]
+layout_mode = 0
+offset_right = 387.33484
+offset_bottom = 221.0
+theme_override_styles/panel = ExtResource("3_2kcol")
+
+[connection signal="mouse_entered" from="Control/Panel" to="." method="_on_panel_mouse_entered"]

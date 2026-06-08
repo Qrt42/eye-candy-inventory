@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://3e0esvo6vsme"]
+
+[ext_resource type="Shader" uid="uid://bgvbblc4i5qby" path="res://rays.gdshader" id="1_50bgh"]
+
+[resource]
+shader = ExtResource("1_50bgh")
+shader_parameter/position = -0.2
+shader_parameter/cutoff = 0.3090000621775
+shader_parameter/falloff = 0.7210000342475
+shader_parameter/edge_fade = 0.0
+shader_parameter/speed = 0.175
+shader_parameter/ray1_density = 100.0
+shader_parameter/ray2_density = 60.0
+shader_parameter/ray2_intensity = 1.0
+shader_parameter/color = Color(1, 0.9, 0.65, 0.8)
+shader_parameter/hdr = true
+shader_parameter/seed = 5.0

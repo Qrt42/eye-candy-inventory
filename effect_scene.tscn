@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://c6jxwxlqqp8xl"]
+
+[ext_resource type="Script" uid="uid://c6bj7q48joebr" path="res://effect_scene.gd" id="1_kpgdn"]
+[ext_resource type="Texture2D" uid="uid://bo33gax73v7vk" path="res://assets/kenney.nl/kenney_particle-pack/star_01.png" id="2_povlt"]
+[ext_resource type="Material" uid="uid://1elxkabaig86" path="res://particle_material.tres" id="3_gntie"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_kpgdn"]
+blend_mode = 1
+
+[node name="PathFollow2D" type="PathFollow2D" unique_id=1395091153]
+script = ExtResource("1_kpgdn")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1014164589]
+texture_filter = 6
+material = SubResource("CanvasItemMaterial_kpgdn")
+amount = 64
+texture = ExtResource("2_povlt")
+lifetime = 0.35000000000000003
+process_material = ExtResource("3_gntie")
