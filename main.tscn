@@ -163,7 +163,7 @@ text = "Start Tutorial"
 [node name="Path2D" type="Path2D" parent="." unique_id=2134771340]
 curve = SubResource("Curve2D_lquwl")
 script = ExtResource("4_1bvp3")
-panel_node = NodePath("../HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/Background")
+panel_node = NodePath("../HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/Frame")
 
 [node name="PathFollow2D" parent="Path2D" unique_id=1395091153 instance=ExtResource("5_lquwl")]
 visible = false
